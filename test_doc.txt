@@ -1,0 +1,15 @@
+DeepSeek-V3 是 DeepSeek 公司在 2024 年底发布的大语言模型。
+它采用 MoE（混合专家）架构，总参数量为 671B（6710亿），但每次推理只激活 37B 参数。
+DeepSeek-V3 使用了 256 个专家，每次激活 Top-8 个专家。
+它还引入了 Multi-head Latent Attention (MLA) 来替代标准的 MHA，减少 KV Cache。
+
+LLaMA 是 Meta 发布的开源大语言模型系列。
+LLaMA 2 有 7B、13B、70B 三个版本。
+LLaMA 3 有 8B 和 70B 两个版本。
+LLaMA 系列使用 RMSNorm、SwiGLU、RoPE 等技术。
+LLaMA2-70B 采用了 GQA（分组查询注意力）来减少 KV Cache。
+
+Qwen 是阿里巴巴推出的大语言模型系列。
+Qwen2.5 有 0.5B 到 72B 多个版本。
+Qwen 系列擅长中文任务，也支持多语言。
+Qwen 使用了 GQA 和 RoPE。
