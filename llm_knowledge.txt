@@ -1,0 +1,42 @@
+Transformer 是 2017 年 Google 提出的模型架构，论文标题为"Attention Is All You Need"。
+Transformer 的核心是 Self-Attention 机制，能同时看到序列中所有位置的信息。
+Transformer 包含 Encoder 和 Decoder 两部分，其中 GPT 系列只用 Decoder，BERT 只用 Encoder。
+
+Self-Attention 的计算步骤：
+1. 输入 X 经过三个投影矩阵得到 Q（Query）、K（Key）、V（Value）
+2. 计算注意力分数：Score = Q × K^T / sqrt(d_k)
+3. 对分数做 Softmax 得到注意力权重
+4. 用权重加权 V 得到输出
+
+Multi-Head Attention（MHA）是将 Q、K、V 拆成多个 Head，每个 Head 独立算注意力，最后拼接。
+好处是不同 Head 可以关注不同的信息模式。
+
+RMSNorm 是 LLaMA 使用的归一化方法，比 LayerNorm 更快，去掉了均值偏移项。
+SwiGLU 是 LLaMA 使用的激活函数，比 ReLU 效果更好。
+RoPE（旋转位置编码）通过旋转向量来编码位置信息，支持外推到更长序列。
+
+GQA（Grouped Query Attention）是 MHA 的优化版本。
+MHA：每个 Head 有独立的 Q、K、V。
+MQA：所有 Head 共享一组 K、V，节省 KV Cache 但效果下降。
+GQA：折中方案，将 Head 分成几组，每组共享 K、V。
+LLaMA2-70B 和 LLaMA3 都使用了 GQA。
+
+MoE（Mixture of Experts）把 FFN 层拆成多个专家。
+每个 token 经过路由器（Router）选出 Top-K 个专家处理。
+总参数量大，但每次只激活一部分，计算量小。
+DeepSeek-V3 使用 MoE 架构，总参数 671B，激活参数 37B。
+
+RAG（Retrieval-Augmented Generation）是检索增强生成。
+流程：文档加载 → 切分 chunk → 向量化 → 存入向量数据库 → 用户提问时检索相关 chunk → 拼入 prompt → LLM 生成回答。
+好处：减少幻觉，支持外部知识，知识可更新。
+
+LoRA（Low-Rank Adaptation）是参数高效微调方法。
+核心思想：在原始权重矩阵旁边加一个低秩矩阵（A × B），只训练这个小矩阵。
+优点：训练参数少（原来的 0.1%-1%），效果接近全量微调。
+
+常见的开源大语言模型：
+- LLaMA（Meta）：7B/13B/70B，开源标杆
+- Qwen（阿里）：0.5B-72B，中文强
+- DeepSeek（深度求索）：MoE 架构，性价比高
+- Mistral：7B 级别性能出色
+- ChatGLM（智谱）：中文对话能力强
