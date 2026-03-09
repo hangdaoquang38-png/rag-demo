@@ -18,7 +18,7 @@ RoPE（旋转位置编码）通过旋转向量来编码位置信息，支持外�
 GQA（Grouped Query Attention）是 MHA 的优化版本。
 MHA：每个 Head 有独立的 Q、K、V。
 MQA：所有 Head 共享一组 K、V，节省 KV Cache 但效果下降。
-GQA：折中方案，将 Head 分成几组，每组共享 K、V。
+GQA：折中方案，是将 Head 分成几组，每组共享 K、V。
 LLaMA2-70B 和 LLaMA3 都使用了 GQA。
 
 MoE（Mixture of Experts）把 FFN 层拆成多个专家。
