@@ -1,0 +1,212 @@
+{
+  "scores": [
+    {
+      "faithfulness": NaN,
+      "answer_relevancy": NaN,
+      "answer_correctness": NaN
+    },
+    {
+      "faithfulness": NaN,
+      "answer_relevancy": NaN,
+      "answer_correctness": NaN
+    },
+    {
+      "faithfulness": NaN,
+      "answer_relevancy": NaN,
+      "answer_correctness": NaN
+    },
+    {
+      "faithfulness": NaN,
+      "answer_relevancy": NaN,
+      "answer_correctness": NaN
+    },
+    {
+      "faithfulness": NaN,
+      "answer_relevancy": NaN,
+      "answer_correctness": NaN
+    },
+    {
+      "faithfulness": NaN,
+      "answer_relevancy": NaN,
+      "answer_correctness": NaN
+    },
+    {
+      "faithfulness": NaN,
+      "answer_relevancy": NaN,
+      "answer_correctness": NaN
+    },
+    {
+      "faithfulness": NaN,
+      "answer_relevancy": NaN,
+      "answer_correctness": NaN
+    },
+    {
+      "faithfulness": NaN,
+      "answer_relevancy": NaN,
+      "answer_correctness": NaN
+    },
+    {
+      "faithfulness": NaN,
+      "answer_relevancy": NaN,
+      "answer_correctness": NaN
+    }
+  ],
+  "questions": [
+    "什么是 Self-Attention？计算步骤是什么？",
+    "GQA 和 MHA 有什么区别？",
+    "RAG 的流程是什么？",
+    "LoRA 的核心思想是什么？",
+    "DeepSeek-V3 用了什么架构？",
+    "RoPE 是什么？解决什么问题？",
+    "MHA 和 Multi-Head Attention 是什么？",
+    "LLaMA 用了哪些技术？",
+    "MoE 是什么？",
+    "Qwen 和 LLaMA 各有什么特点？"
+  ],
+  "answers": [
+    "Self-Attention 是一种用于处理序列数据的机器学习模型算法，特别是在自然语言处理和机器翻译等任务中。\n\nSelf-Attention 的计算步骤如下：\n\n1. 输入序列：将输入的序列（如文本）分割成 tokens（单词或子词）。\n2. 窄 attends（窄 Self-Attention）：计算每个 token 之间的 attention 分数，使用公式：\n\n attention_score = tanh(Q @ V) / sqrt(d)\n\n其中 Q 是 query 矩阵，V 是 key 矩阵，d 是embedding维度。\n\n3. 缓慢 attends（慢 Self-Attention）：计算每个 token 之间的 attention 分数，使用公式：\n\nattention_score = tanh(Q @ W) / sqrt(d)\n\n其中 W 是权值矩阵。\n\n4. 自然 attends（自然 Self-Attention）：计算每个 token 之间的 attention 分数，使用公式：\n\nattention_score = softmax(Q @ V) + softmax(Q @ W)\n\n其中 softmax 是softmax函数。\n\n5. 输出：计算输出矩阵，使用公式：\n\noutput = attention_score @ W_out\n\n其中 W_out 是输出矩阵。\n\n注意：Self-Attention 的计算步骤可能会根据具体模型和应用不同，可能需要加入其他步骤或参数。",
+    "GQA（分组查询注意力）和MHA（多头自注意力）是两个不同的注意力机制。\n\nGQA主要用于减少KV Cache的大小，通过将数据分组并使用分组查询注意力来减少模型中需要存储的关键值和权值的数量。\n\nMHA（Multi-Head Latent Attention）则是一种替代的注意力机制，旨在减少KV Cache的大小。它通过将原始的自注意力机制转换为 latent space，使用多头自注意力来减少 KV Cache的大小，减少模型中需要存储的关键值和权值的数量。",
+    "没有提供关于 RAG（Relation-Aware Graph）的信息或流程，因此我无法提供相关的回答。",
+    "Unfortunately, there is no information provided about LoRA (Low-Rank Adaptation) in the given text. Therefore, I cannot answer the question about LoRA's core idea.",
+    "DeepSeek-V3采用了 MoE（混合专家）架构。",
+    "RoPE 是一种算法技术，主要用于减少模型的计算量和存储量。RoPE 通过对模型的参数进行压缩和量化，减少了模型的大小并降低了计算量，进而减少了模型的存储和计算需求。",
+    "Multi-Head Attention（MHA）和 Multi-Head Latent Attention（MLA）都是用于处理长序列数据的注意力机制，特别是在大语言模型中。它们的主要目的是提高模型的能力对序列中的不同位置进行关联，并提取出重要的信息。\n\nMHA（Multi-Head Attention）是标准的注意力机制，通过将输入分成多个子分组，计算每个子分组的注意力权重，然后将这些权重组合起来，得到最终的输出。MHA 在LLaMA系列中使用，帮助模型更好地理解和处理长序列数据。\n\nMLA（Multi-Head Latent Attention）是Multi-Head Attention的变体，使用了Latent Attention技术来减少KV Cache。MLA 在DeepSeek-V3中使用，通过将注意力权重分组并计算每个分组的 Latent Attention，来优化模型的性能和 memory 使用率。MLA 的目的是减少模型的参数量和 memory usage，进而提高模型的效率和 performance。",
+    "LLaMA 系列使用了以下技术：\n\n1. RMSNorm\n2. SwiGLU\n3. RoPE\n4. GQA（分组查询注意力）\n\n注意：LLaMA 2 有 7B、13B、70B 三个版本，而 LLaMA 3 有 8B 和 70B 两个版本，但没有提及使用哪些技术。",
+    "MoE（混合专家）架构是DeepSeek-V3采用的一种模型架构。",
+    "Qwen 和 LLaMA 有以下特点：\n\n1. **中文任务擅长度**: Qwen擅长中文任务，LLaMA也可以处理中文任务，但没有提及它擅长度。\n2. **多语言支持**: Qwen支持多语言，LLaMA也支持多语言，但没有提及其多语言支持程度。\n3. **KV Cache 减少**: Qwen使用GQA来减少KV Cache，而LLaMA2-70B也使用GQA来减少KV Cache。\n4. **RoPE**: Qwen和LLaMA都使用RoPE。\n5. **参数量**: Qwen的参数量较大，LLaMA3的参数量较小。\n6. **模型架构**: Qwen使用MoE架构，LLaMA使用RMSNorm、SwiGLU和RoPE等技术。\n\n因此，Qwen和LLaMA各有其独特之处，但它们都在处理语言任务方面表现出色。"
+  ],
+  "ground_truths": [
+    "Self-Attention 是 Transformer 的核心机制，能同时看到序列中所有位置的信息。计算步骤：输入 X 经三个投影矩阵得到 Q、K、V；计算注意力分数 Score = Q×K^T/sqrt(d_k)；对分数做 Softmax 得权重；用权重加权 V 得到输出。",
+    "MHA 每个 Head 有独立的 Q、K、V。GQA 是 MHA 的优化版本，将 Head 分成几组，每组共享 K、V，在节省 KV Cache 和效果之间折中。MQA 则是所有 Head 共享一组 K、V。",
+    "RAG 是检索增强生成。流程：文档加载 → 切分 chunk → 向量化 → 存入向量数据库 → 用户提问时检索相关 chunk → 拼入 prompt → LLM 生成回答。好处是减少幻觉、支持外部知识、知识可更新。",
+    "LoRA 是参数高效微调方法。核心思想：在原始权重矩阵旁边加一个低秩矩阵（A×B），只训练这个小矩阵，冻结原始参数。训练参数少、效果接近全量微调。",
+    "DeepSeek-V3 采用 MoE（混合专家）架构，总参数量 671B，每次推理只激活 37B 参数。使用 256 个专家，每次激活 Top-8；还引入 MLA（Multi-head Latent Attention）替代标准 MHA 以减少 KV Cache。",
+    "RoPE 是旋转位置编码，通过旋转向量来编码位置信息，支持外推到更长序列。",
+    "MHA（Multi-Head Attention）将 Q、K、V 拆成多个 Head，每个 Head 独立算注意力，最后拼接。不同 Head 可以关注不同的信息模式。",
+    "LLaMA 使用 RMSNorm、SwiGLU、RoPE 等技术；LLaMA2-70B 采用 GQA 来减少 KV Cache。",
+    "MoE（Mixture of Experts）把 FFN 层拆成多个专家，每个 token 经路由器选出 Top-K 个专家处理。总参数量大但每次只激活一部分，计算量小。DeepSeek-V3 使用 MoE 架构。",
+    "Qwen 是阿里的大模型系列，擅长中文、支持多语言，使用 GQA 和 RoPE。LLaMA 是 Meta 的开源系列，有 7B/13B/70B 等版本，使用 RMSNorm、SwiGLU、RoPE、GQA 等。"
+  ],
+  "scores_df": [
+    {
+      "user_input": "什么是 Self-Attention？计算步骤是什么？",
+      "retrieved_contexts": [
+        "LLaMA 是 Meta 发布的开源大语言模型系列。\nLLaMA 2 有 7B、13B、70B 三个版本。\nLLaMA 3 有 8B 和 70B 两个版本。\nLLaMA 系列使用 RMSNorm、SwiGLU、RoPE 等技术。\nLLaMA2-70B 采用了 GQA（分组查询注意力）来减少 KV Cache。\n\nQwen 是阿里巴巴推出的大语言模型系列。\nQwen2.5 有 0.5B 到 72B 多个版本。\nQwen 系列擅长中文任务，也支持多语言。\nQwen 使用了 GQA 和 RoPE。",
+        "DeepSeek-V3 是 DeepSeek 公司在 2024 年底发布的大语言模型。\n它采用 MoE（混合专家）架构，总参数量为 671B（6710亿），但每次推理只激活 37B 参数。\nDeepSeek-V3 使用了 256 个专家，每次激活 Top-8 个专家。\n它还引入了 Multi-head Latent Attention (MLA) 来替代标准的 MHA，减少 KV Cache。"
+      ],
+      "response": "Self-Attention 是一种用于处理序列数据的机器学习模型算法，特别是在自然语言处理和机器翻译等任务中。\n\nSelf-Attention 的计算步骤如下：\n\n1. 输入序列：将输入的序列（如文本）分割成 tokens（单词或子词）。\n2. 窄 attends（窄 Self-Attention）：计算每个 token 之间的 attention 分数，使用公式：\n\n attention_score = tanh(Q @ V) / sqrt(d)\n\n其中 Q 是 query 矩阵，V 是 key 矩阵，d 是embedding维度。\n\n3. 缓慢 attends（慢 Self-Attention）：计算每个 token 之间的 attention 分数，使用公式：\n\nattention_score = tanh(Q @ W) / sqrt(d)\n\n其中 W 是权值矩阵。\n\n4. 自然 attends（自然 Self-Attention）：计算每个 token 之间的 attention 分数，使用公式：\n\nattention_score = softmax(Q @ V) + softmax(Q @ W)\n\n其中 softmax 是softmax函数。\n\n5. 输出：计算输出矩阵，使用公式：\n\noutput = attention_score @ W_out\n\n其中 W_out 是输出矩阵。\n\n注意：Self-Attention 的计算步骤可能会根据具体模型和应用不同，可能需要加入其他步骤或参数。",
+      "reference": "Self-Attention 是 Transformer 的核心机制，能同时看到序列中所有位置的信息。计算步骤：输入 X 经三个投影矩阵得到 Q、K、V；计算注意力分数 Score = Q×K^T/sqrt(d_k)；对分数做 Softmax 得权重；用权重加权 V 得到输出。",
+      "faithfulness": NaN,
+      "answer_relevancy": NaN,
+      "answer_correctness": NaN
+    },
+    {
+      "user_input": "GQA 和 MHA 有什么区别？",
+      "retrieved_contexts": [
+        "LLaMA 是 Meta 发布的开源大语言模型系列。\nLLaMA 2 有 7B、13B、70B 三个版本。\nLLaMA 3 有 8B 和 70B 两个版本。\nLLaMA 系列使用 RMSNorm、SwiGLU、RoPE 等技术。\nLLaMA2-70B 采用了 GQA（分组查询注意力）来减少 KV Cache。\n\nQwen 是阿里巴巴推出的大语言模型系列。\nQwen2.5 有 0.5B 到 72B 多个版本。\nQwen 系列擅长中文任务，也支持多语言。\nQwen 使用了 GQA 和 RoPE。",
+        "DeepSeek-V3 是 DeepSeek 公司在 2024 年底发布的大语言模型。\n它采用 MoE（混合专家）架构，总参数量为 671B（6710亿），但每次推理只激活 37B 参数。\nDeepSeek-V3 使用了 256 个专家，每次激活 Top-8 个专家。\n它还引入了 Multi-head Latent Attention (MLA) 来替代标准的 MHA，减少 KV Cache。"
+      ],
+      "response": "GQA（分组查询注意力）和MHA（多头自注意力）是两个不同的注意力机制。\n\nGQA主要用于减少KV Cache的大小，通过将数据分组并使用分组查询注意力来减少模型中需要存储的关键值和权值的数量。\n\nMHA（Multi-Head Latent Attention）则是一种替代的注意力机制，旨在减少KV Cache的大小。它通过将原始的自注意力机制转换为 latent space，使用多头自注意力来减少 KV Cache的大小，减少模型中需要存储的关键值和权值的数量。",
+      "reference": "MHA 每个 Head 有独立的 Q、K、V。GQA 是 MHA 的优化版本，将 Head 分成几组，每组共享 K、V，在节省 KV Cache 和效果之间折中。MQA 则是所有 Head 共享一组 K、V。",
+      "faithfulness": NaN,
+      "answer_relevancy": NaN,
+      "answer_correctness": NaN
+    },
+    {
+      "user_input": "RAG 的流程是什么？",
+      "retrieved_contexts": [
+        "LLaMA 是 Meta 发布的开源大语言模型系列。\nLLaMA 2 有 7B、13B、70B 三个版本。\nLLaMA 3 有 8B 和 70B 两个版本。\nLLaMA 系列使用 RMSNorm、SwiGLU、RoPE 等技术。\nLLaMA2-70B 采用了 GQA（分组查询注意力）来减少 KV Cache。\n\nQwen 是阿里巴巴推出的大语言模型系列。\nQwen2.5 有 0.5B 到 72B 多个版本。\nQwen 系列擅长中文任务，也支持多语言。\nQwen 使用了 GQA 和 RoPE。",
+        "DeepSeek-V3 是 DeepSeek 公司在 2024 年底发布的大语言模型。\n它采用 MoE（混合专家）架构，总参数量为 671B（6710亿），但每次推理只激活 37B 参数。\nDeepSeek-V3 使用了 256 个专家，每次激活 Top-8 个专家。\n它还引入了 Multi-head Latent Attention (MLA) 来替代标准的 MHA，减少 KV Cache。"
+      ],
+      "response": "没有提供关于 RAG（Relation-Aware Graph）的信息或流程，因此我无法提供相关的回答。",
+      "reference": "RAG 是检索增强生成。流程：文档加载 → 切分 chunk → 向量化 → 存入向量数据库 → 用户提问时检索相关 chunk → 拼入 prompt → LLM 生成回答。好处是减少幻觉、支持外部知识、知识可更新。",
+      "faithfulness": NaN,
+      "answer_relevancy": NaN,
+      "answer_correctness": NaN
+    },
+    {
+      "user_input": "LoRA 的核心思想是什么？",
+      "retrieved_contexts": [
+        "DeepSeek-V3 是 DeepSeek 公司在 2024 年底发布的大语言模型。\n它采用 MoE（混合专家）架构，总参数量为 671B（6710亿），但每次推理只激活 37B 参数。\nDeepSeek-V3 使用了 256 个专家，每次激活 Top-8 个专家。\n它还引入了 Multi-head Latent Attention (MLA) 来替代标准的 MHA，减少 KV Cache。",
+        "LLaMA 是 Meta 发布的开源大语言模型系列。\nLLaMA 2 有 7B、13B、70B 三个版本。\nLLaMA 3 有 8B 和 70B 两个版本。\nLLaMA 系列使用 RMSNorm、SwiGLU、RoPE 等技术。\nLLaMA2-70B 采用了 GQA（分组查询注意力）来减少 KV Cache。\n\nQwen 是阿里巴巴推出的大语言模型系列。\nQwen2.5 有 0.5B 到 72B 多个版本。\nQwen 系列擅长中文任务，也支持多语言。\nQwen 使用了 GQA 和 RoPE。"
+      ],
+      "response": "Unfortunately, there is no information provided about LoRA (Low-Rank Adaptation) in the given text. Therefore, I cannot answer the question about LoRA's core idea.",
+      "reference": "LoRA 是参数高效微调方法。核心思想：在原始权重矩阵旁边加一个低秩矩阵（A×B），只训练这个小矩阵，冻结原始参数。训练参数少、效果接近全量微调。",
+      "faithfulness": NaN,
+      "answer_relevancy": NaN,
+      "answer_correctness": NaN
+    },
+    {
+      "user_input": "DeepSeek-V3 用了什么架构？",
+      "retrieved_contexts": [
+        "DeepSeek-V3 是 DeepSeek 公司在 2024 年底发布的大语言模型。\n它采用 MoE（混合专家）架构，总参数量为 671B（6710亿），但每次推理只激活 37B 参数。\nDeepSeek-V3 使用了 256 个专家，每次激活 Top-8 个专家。\n它还引入了 Multi-head Latent Attention (MLA) 来替代标准的 MHA，减少 KV Cache。",
+        "LLaMA 是 Meta 发布的开源大语言模型系列。\nLLaMA 2 有 7B、13B、70B 三个版本。\nLLaMA 3 有 8B 和 70B 两个版本。\nLLaMA 系列使用 RMSNorm、SwiGLU、RoPE 等技术。\nLLaMA2-70B 采用了 GQA（分组查询注意力）来减少 KV Cache。\n\nQwen 是阿里巴巴推出的大语言模型系列。\nQwen2.5 有 0.5B 到 72B 多个版本。\nQwen 系列擅长中文任务，也支持多语言。\nQwen 使用了 GQA 和 RoPE。"
+      ],
+      "response": "DeepSeek-V3采用了 MoE（混合专家）架构。",
+      "reference": "DeepSeek-V3 采用 MoE（混合专家）架构，总参数量 671B，每次推理只激活 37B 参数。使用 256 个专家，每次激活 Top-8；还引入 MLA（Multi-head Latent Attention）替代标准 MHA 以减少 KV Cache。",
+      "faithfulness": NaN,
+      "answer_relevancy": NaN,
+      "answer_correctness": NaN
+    },
+    {
+      "user_input": "RoPE 是什么？解决什么问题？",
+      "retrieved_contexts": [
+        "LLaMA 是 Meta 发布的开源大语言模型系列。\nLLaMA 2 有 7B、13B、70B 三个版本。\nLLaMA 3 有 8B 和 70B 两个版本。\nLLaMA 系列使用 RMSNorm、SwiGLU、RoPE 等技术。\nLLaMA2-70B 采用了 GQA（分组查询注意力）来减少 KV Cache。\n\nQwen 是阿里巴巴推出的大语言模型系列。\nQwen2.5 有 0.5B 到 72B 多个版本。\nQwen 系列擅长中文任务，也支持多语言。\nQwen 使用了 GQA 和 RoPE。",
+        "DeepSeek-V3 是 DeepSeek 公司在 2024 年底发布的大语言模型。\n它采用 MoE（混合专家）架构，总参数量为 671B（6710亿），但每次推理只激活 37B 参数。\nDeepSeek-V3 使用了 256 个专家，每次激活 Top-8 个专家。\n它还引入了 Multi-head Latent Attention (MLA) 来替代标准的 MHA，减少 KV Cache。"
+      ],
+      "response": "RoPE 是一种算法技术，主要用于减少模型的计算量和存储量。RoPE 通过对模型的参数进行压缩和量化，减少了模型的大小并降低了计算量，进而减少了模型的存储和计算需求。",
+      "reference": "RoPE 是旋转位置编码，通过旋转向量来编码位置信息，支持外推到更长序列。",
+      "faithfulness": NaN,
+      "answer_relevancy": NaN,
+      "answer_correctness": NaN
+    },
+    {
+      "user_input": "MHA 和 Multi-Head Attention 是什么？",
+      "retrieved_contexts": [
+        "DeepSeek-V3 是 DeepSeek 公司在 2024 年底发布的大语言模型。\n它采用 MoE（混合专家）架构，总参数量为 671B（6710亿），但每次推理只激活 37B 参数。\nDeepSeek-V3 使用了 256 个专家，每次激活 Top-8 个专家。\n它还引入了 Multi-head Latent Attention (MLA) 来替代标准的 MHA，减少 KV Cache。",
+        "LLaMA 是 Meta 发布的开源大语言模型系列。\nLLaMA 2 有 7B、13B、70B 三个版本。\nLLaMA 3 有 8B 和 70B 两个版本。\nLLaMA 系列使用 RMSNorm、SwiGLU、RoPE 等技术。\nLLaMA2-70B 采用了 GQA（分组查询注意力）来减少 KV Cache。\n\nQwen 是阿里巴巴推出的大语言模型系列。\nQwen2.5 有 0.5B 到 72B 多个版本。\nQwen 系列擅长中文任务，也支持多语言。\nQwen 使用了 GQA 和 RoPE。"
+      ],
+      "response": "Multi-Head Attention（MHA）和 Multi-Head Latent Attention（MLA）都是用于处理长序列数据的注意力机制，特别是在大语言模型中。它们的主要目的是提高模型的能力对序列中的不同位置进行关联，并提取出重要的信息。\n\nMHA（Multi-Head Attention）是标准的注意力机制，通过将输入分成多个子分组，计算每个子分组的注意力权重，然后将这些权重组合起来，得到最终的输出。MHA 在LLaMA系列中使用，帮助模型更好地理解和处理长序列数据。\n\nMLA（Multi-Head Latent Attention）是Multi-Head Attention的变体，使用了Latent Attention技术来减少KV Cache。MLA 在DeepSeek-V3中使用，通过将注意力权重分组并计算每个分组的 Latent Attention，来优化模型的性能和 memory 使用率。MLA 的目的是减少模型的参数量和 memory usage，进而提高模型的效率和 performance。",
+      "reference": "MHA（Multi-Head Attention）将 Q、K、V 拆成多个 Head，每个 Head 独立算注意力，最后拼接。不同 Head 可以关注不同的信息模式。",
+      "faithfulness": NaN,
+      "answer_relevancy": NaN,
+      "answer_correctness": NaN
+    },
+    {
+      "user_input": "LLaMA 用了哪些技术？",
+      "retrieved_contexts": [
+        "LLaMA 是 Meta 发布的开源大语言模型系列。\nLLaMA 2 有 7B、13B、70B 三个版本。\nLLaMA 3 有 8B 和 70B 两个版本。\nLLaMA 系列使用 RMSNorm、SwiGLU、RoPE 等技术。\nLLaMA2-70B 采用了 GQA（分组查询注意力）来减少 KV Cache。\n\nQwen 是阿里巴巴推出的大语言模型系列。\nQwen2.5 有 0.5B 到 72B 多个版本。\nQwen 系列擅长中文任务，也支持多语言。\nQwen 使用了 GQA 和 RoPE。",
+        "DeepSeek-V3 是 DeepSeek 公司在 2024 年底发布的大语言模型。\n它采用 MoE（混合专家）架构，总参数量为 671B（6710亿），但每次推理只激活 37B 参数。\nDeepSeek-V3 使用了 256 个专家，每次激活 Top-8 个专家。\n它还引入了 Multi-head Latent Attention (MLA) 来替代标准的 MHA，减少 KV Cache。"
+      ],
+      "response": "LLaMA 系列使用了以下技术：\n\n1. RMSNorm\n2. SwiGLU\n3. RoPE\n4. GQA（分组查询注意力）\n\n注意：LLaMA 2 有 7B、13B、70B 三个版本，而 LLaMA 3 有 8B 和 70B 两个版本，但没有提及使用哪些技术。",
+      "reference": "LLaMA 使用 RMSNorm、SwiGLU、RoPE 等技术；LLaMA2-70B 采用 GQA 来减少 KV Cache。",
+      "faithfulness": NaN,
+      "answer_relevancy": NaN,
+      "answer_correctness": NaN
+    },
+    {
+      "user_input": "MoE 是什么？",
+      "retrieved_contexts": [
+        "DeepSeek-V3 是 DeepSeek 公司在 2024 年底发布的大语言模型。\n它采用 MoE（混合专家）架构，总参数量为 671B（6710亿），但每次推理只激活 37B 参数。\nDeepSeek-V3 使用了 256 个专家，每次激活 Top-8 个专家。\n它还引入了 Multi-head Latent Attention (MLA) 来替代标准的 MHA，减少 KV Cache。",
+        "LLaMA 是 Meta 发布的开源大语言模型系列。\nLLaMA 2 有 7B、13B、70B 三个版本。\nLLaMA 3 有 8B 和 70B 两个版本。\nLLaMA 系列使用 RMSNorm、SwiGLU、RoPE 等技术。\nLLaMA2-70B 采用了 GQA（分组查询注意力）来减少 KV Cache。\n\nQwen 是阿里巴巴推出的大语言模型系列。\nQwen2.5 有 0.5B 到 72B 多个版本。\nQwen 系列擅长中文任务，也支持多语言。\nQwen 使用了 GQA 和 RoPE。"
+      ],
+      "response": "MoE（混合专家）架构是DeepSeek-V3采用的一种模型架构。",
+      "reference": "MoE（Mixture of Experts）把 FFN 层拆成多个专家，每个 token 经路由器选出 Top-K 个专家处理。总参数量大但每次只激活一部分，计算量小。DeepSeek-V3 使用 MoE 架构。",
+      "faithfulness": NaN,
+      "answer_relevancy": NaN,
+      "answer_correctness": NaN
+    },
+    {
+      "user_input": "Qwen 和 LLaMA 各有什么特点？",
+      "retrieved_contexts": [
+        "LLaMA 是 Meta 发布的开源大语言模型系列。\nLLaMA 2 有 7B、13B、70B 三个版本。\nLLaMA 3 有 8B 和 70B 两个版本。\nLLaMA 系列使用 RMSNorm、SwiGLU、RoPE 等技术。\nLLaMA2-70B 采用了 GQA（分组查询注意力）来减少 KV Cache。\n\nQwen 是阿里巴巴推出的大语言模型系列。\nQwen2.5 有 0.5B 到 72B 多个版本。\nQwen 系列擅长中文任务，也支持多语言。\nQwen 使用了 GQA 和 RoPE。",
+        "DeepSeek-V3 是 DeepSeek 公司在 2024 年底发布的大语言模型。\n它采用 MoE（混合专家）架构，总参数量为 671B（6710亿），但每次推理只激活 37B 参数。\nDeepSeek-V3 使用了 256 个专家，每次激活 Top-8 个专家。\n它还引入了 Multi-head Latent Attention (MLA) 来替代标准的 MHA，减少 KV Cache。"
+      ],
+      "response": "Qwen 和 LLaMA 有以下特点：\n\n1. **中文任务擅长度**: Qwen擅长中文任务，LLaMA也可以处理中文任务，但没有提及它擅长度。\n2. **多语言支持**: Qwen支持多语言，LLaMA也支持多语言，但没有提及其多语言支持程度。\n3. **KV Cache 减少**: Qwen使用GQA来减少KV Cache，而LLaMA2-70B也使用GQA来减少KV Cache。\n4. **RoPE**: Qwen和LLaMA都使用RoPE。\n5. **参数量**: Qwen的参数量较大，LLaMA3的参数量较小。\n6. **模型架构**: Qwen使用MoE架构，LLaMA使用RMSNorm、SwiGLU和RoPE等技术。\n\n因此，Qwen和LLaMA各有其独特之处，但它们都在处理语言任务方面表现出色。",
+      "reference": "Qwen 是阿里的大模型系列，擅长中文、支持多语言，使用 GQA 和 RoPE。LLaMA 是 Meta 的开源系列，有 7B/13B/70B 等版本，使用 RMSNorm、SwiGLU、RoPE、GQA 等。",
+      "faithfulness": NaN,
+      "answer_relevancy": NaN,
+      "answer_correctness": NaN
+    }
+  ]
+}
